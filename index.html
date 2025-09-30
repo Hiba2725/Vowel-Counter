@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vowel Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+
+    textarea {
+      width: 90%;
+      height: 100px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #4cafef;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      color: white;
+    }
+
+    button:hover {
+      background: #2196f3;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vowel Counter App</h1>
+  <div class="container">
+    <textarea id="textInput" placeholder="Type something here..."></textarea>
+    <br />
+    <button onclick="checkVowels()">Count Vowels</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function countVowels(str) {
+      let vowels = "aeiouAEIOU";
+      let count = 0;
+      for (let char of str) {
+        if (vowels.includes(char)) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    function checkVowels() {
+      const text = document.getElementById("textInput").value;
+      const result = document.getElementById("result");
+
+      if (text === "") {
+        result.textContent = "⚠️ Please enter some text!";
+        result.style.color = "red";
+        return;
+      }
+
+      let vowelCount = countVowels(text);
+      result.textContent = `Your text has ${vowelCount} vowels.`;
+      result.style.color = "green";
+    }
+  </script>
+</body>
+</html>
